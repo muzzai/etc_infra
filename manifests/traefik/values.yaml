@@ -1,0 +1,34 @@
+# Traefik Helm values
+# Chart: traefik/traefik
+
+# Redirect HTTP → HTTPS
+ports:
+  web:
+    redirectTo:
+      port: websecure
+  websecure:
+    tls:
+      enabled: true
+
+# Resource limits
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+# Logging
+logs:
+  general:
+    level: INFO
+  access:
+    enabled: true
+
+# Providers
+providers:
+  kubernetesIngress:
+    enabled: true
+    publishedService:
+      enabled: true

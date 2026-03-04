@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vm-insert
+  namespace: monitoring
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - <path:secret/data/grafana#metrics_hostname>
+      secretName: tls-certificate
+  rules:
+    - host: <path:secret/data/grafana#metrics_hostname>
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vminsert-victoria-metrics-cluster # TODO: verify service name (kubectl get svc -n monitoring)
+                port:
+                  number: 8480

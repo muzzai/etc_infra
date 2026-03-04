@@ -1,0 +1,28 @@
+# =============================================================================
+# cert-manager Certificate: Managed TLS certificate
+# =============================================================================
+# Phase 2: Use this INSTEAD of tls-external-secret.yaml when you want
+# cert-manager to fully manage the certificate lifecycle (issuance + renewal).
+#
+# If the TLS secret already exists (e.g., imported via ExternalSecret),
+# cert-manager will adopt it and only renew when expiration is near.
+#
+# To switch from ESO-imported to cert-manager-managed:
+#   1. Delete/remove tls-external-secret.yaml
+#   2. Add this file to the active manifests
+#   3. cert-manager will take ownership of the tls-certificate secret
+# =============================================================================
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: tls-certificate
+  namespace: monitoring
+spec:
+  secretName: tls-certificate
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+    - <path:secret/data/hosts#grafana>
+    - <path:secret/data/hosts#vminsert>
+    - <path:secret/data/hosts#vlinsert>
